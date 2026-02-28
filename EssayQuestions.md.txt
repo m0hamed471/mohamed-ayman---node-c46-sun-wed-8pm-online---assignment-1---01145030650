@@ -1,0 +1,293 @@
+
+.............QUESTION ONE.............
+
+__forEach 
+
+it is built in inherited method in some of built in data types like array , map .
+it is just method that takes callback function as an argument and execute that callback for each element like that
+
+var x = [22, 33, 44]
+x.forEach((element) => console.log(element))
+
+
+
+__for of
+
+it is way to iterate over only the built in iterables ,
+the iterables in js that has [symbol.iterator]() in their prototype 
+
+when u use "for of" over array for example ,
+var x =[22,33,44]
+
+for(let element of x){
+   console.log(element)
+}
+
+the [symbol.iterator]() is called to return iterator object that containts all elements ,
+every loop iteration implement {iterator object}.next() to return iterator result >>> {value,done} ,
+then return the value itself which is the element of the array 
+
+note: the "for of" waits the async ... but forEach doesn't
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.............QUESTION TWO.............
+
+
+hoisting happens to any declaration you make, which it is:
+let, const, var, function declaration, or class
+
+It is divided into two types:
+
+__ First:
+(((hoisting for name)))
+
+this happens for variables
+the variable name moves to the top of the scope.. while the value itself stays in its original place below,
+the hoisted name at the top has a value depending on the keyword used in the declaration
+
+a variable declared with var is initialized and has a default value which is undefined,
+variables declared with let or const are uninitialized and do not have any default value(and it is reason of two reasons that make us can't use let , const before the declaration)
+
+console.log(x) >> undefined
+var x ="ali"
+
+
+
+__ Second:
+(((Full hoisting)))
+
+This happens for function declarations and classes
+
+They are fully hoisted to the top of the scope ,that is why you can call the function declaration before its declaration
+
+main()
+
+function main(){
+console.log("ali")
+}
+
+
+
+
+
+
+the temporal dead zone (TDZ)
+exists in let, const, and class
+
+it does two things:
+
+__ First:
+the line where the declaration is made , all the lines before it is considered a dead zone and it is not allowed to use that thing in them. so we can't use them before declaration.
+
+the reason for the error when you use them before the declaration is because this area is considered the dead zone, and also because when hoisting happens to them, they are uninitialized and do not have any default value
+
+console.log(x) >> error
+let x = "ali"
+
+
+
+__ Second:
+when declarations that support TDZ are placed inside a block statement, they turn it into a block scope,
+the block scope is one type of local scopes,
+it has closure which makes encapsulation only for the block scoped variables declared inside it, and they have TDZ only,
+also they are hoisted only to the top of the block scope
+
+
+{
+  var c = "mohamed"
+  let x = "ali"
+  console.log(x) >> "ali"
+}
+
+console.log(x) >> error
+console.log(c) >> "mohamed"
+
+
+
+
+
+
+
+............QUESTION THREE......................
+
+
+in equality we use are ==(loose equility) and ===(strict equility)
+
+__ First:
+(((==)))
+
+if both operands are the same data type, no coercion will happen and only comparison will be done between them
+
+console.log(22==22)
+
+but if they are not the same data type, first the primitive coercion will happen, meaning the datatype will be converted to a primitive first.
+after that, number coercion will happen
+
+console.log(22 == [22]) >> true
+
+
+
+__ Second:
+(((===)))
+
+if both sides are the same data type or if they are not the same data type, no coercion will happen and only comparison will be done between them.
+
+so if they are not the same type, for example 3 and "3",
+it will return false because they are not the same type and there is no coercion.
+
+console.log("22" === 22) >> false
+
+
+
+
+
+............QUESTION FOUR......................
+
+
+
+
+
+
+
+try catch is used to handle errors if something inside the try block throws an error.
+as soon as an error happens inside try.. it is sent as an argument to the parameter (e) in catch, and inside the catch block the error is handled.
+
+if it is not handled, there will be  unexpected error, and this will cause penetration in the execution context of the scope where the error happened, which will terminate the execution context,
+That is why I use handling.
+
+
+
+
+try catch is important in async operations specially in promises
+because if the async operations has throw error
+,the async operations will go to libuv to start execution, so the error will happen out of the stack frame of promise , so u can't habdle it by using then/catch of the promise like that
+
+var x = new Promise(() => {
+    setTimeout(() => {
+        throw new Error("my error")
+    }, 1000);
+}).catch((reason) => {
+    console.log(reason)
+})
+
+
+, then we must use immediate handling by using try/catch like that 
+
+var x = new Promise((res, rej) => {
+    setTimeout(() => {
+        try {
+            throw new Error("my error")
+        } catch (e) {
+            rej(e)
+        }
+    }, 1000);
+}).catch((reason) => {
+    console.log(reason)
+})
+
+ 
+
+
+
+
+
+
+
+
+
+
+............QUESTION FIVE......................
+
+
+
+
+
+
+
+
+__Type Conversion:
+
+it is  converting from one data type to another data type but in an explicit way, meaning that I do it myself
+
+it has different types:
+
+(number type conversion)
+Number("3")
++ "3"
+
+
+(string type conversion)
+(3).toString()
+String(3)
+
+(boolean type conversion)
+Boolean(null)
+!! undefined
+
+
+(object type conversion )(wrapping)
+new Number(3)
+Object(3)
+
+
+
+(primitive type conversion)
+console.log( (new Number(2)).valueOf() )
+
+
+__Coercion:
+
+it is implicit conversion
+
+meaning that it happens automatically and implicitly by the js itself without me
+and it happenes by using some of methods so i can control the returned value when the coercion happens, like valueOf(),[symbol.toprimitive], toString()
+
+it happens in:
+
+(conditions) >>>>> (boolean coercion)
+if("ali"){
+   console.log("truthy value")
+ }
+
+
+(logical operators) >>>> (boolean coercion for operands)
+consoe.log(null && "ali") > null
+
+
+
+(template literals)>>>> (primitive coercion then string coercion)
+console.log(`${[23]}`) > `23`
+
+
+
+(arithmetic operators) >>>> (if the operands in different data types , primitive coercion then number coercion)
+console.log([3]*3) > 9
+
+
+
+
+(==) >>>> (if the operands in different data types , primitive coercion then number coercion)
+console.log([3]==3) > true
+
+
+
+(comparison operators) >>>> (if the operands in different data types , primitive coercion then number coercion)
+console.log([3]>2) > true
